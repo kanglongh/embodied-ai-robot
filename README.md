@@ -28,22 +28,39 @@
 
 ## 架构
 
-```
-Cloud Layer                LLM (GLM-4.5)  VLM (GLM-4.6V)  TTS/ASR (MiMo v2.5)
-                                              │
-                                              │ MQTT
-                                              ▼
-PC Layer                   长期记忆 (ChromaDB)
-                           指令缓存 (ChromaDB)
-                           工具注册表 (Function Calling)
-                                              │
-                                              ▼
-                           主循环:  memory → cache → LLM → tools → MQTT
-                                              │
-                                              │ MQTT
-                                              ▼
-ESP32 Layer                guard_connection → validate → dispatch → flush_status
-                           LED · Servo · PIR · I2S Audio
+```mermaid
+%%{init: {'theme':'neutral'}}%%
+flowchart TB
+    subgraph Cloud["Cloud Layer — 认知与生成"]
+        direction LR
+        LLM["GLM-4.5-air<br/>意图理解 + 反思"]
+        VLM["GLM-4.6V<br/>视觉问答"]
+        TTS["MiMo TTS<br/>语音合成"]
+        ASR["MiMo ASR<br/>语音识别"]
+    end
+
+    subgraph PC["PC Layer — 决策路由 + 记忆缓存"]
+        direction TB
+        MEM["memory_store<br/>长期记忆 (ChromaDB)"]
+        CACHE["cerebellum<br/>指令缓存 (ChromaDB)"]
+        TOOLS["tools.py<br/>Function Calling 工具注册表"]
+        MAIN["LLM.py<br/>主循环: memory → cache → LLM → tools"]
+        BRIDGE["bridge.py<br/>MQTT 消息总线"]
+        MEM --> MAIN
+        CACHE --> MAIN
+        TOOLS --> MAIN
+        MAIN --> BRIDGE
+    end
+
+    subgraph ESP32["ESP32 Layer — 执行 + 感知 + 安全"]
+        direction LR
+        GUARD["guard_connection"] --> VALIDATE["validate"] --> DISPATCH["dispatch"] --> FLUSH["flush_status"]
+        HW["LED · Servo · PIR · I2S Audio"]
+        DISPATCH --> HW
+    end
+
+    Cloud -.->|MQTT| PC
+    PC -.->|MQTT| ESP32
 ```
 
 完整设计说明见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
