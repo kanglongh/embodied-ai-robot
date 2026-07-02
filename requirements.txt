@@ -1,0 +1,15 @@
+# === Core AI/LLM ===
+openai>=1.0.0
+python-dotenv>=1.0.0
+
+# === Vector Database ===
+chromadb>=0.4.0
+
+# === MQTT Communication ===
+paho-mqtt>=2.0.0
+
+# === Computer Vision ===
+opencv-python>=4.8.0
+
+# === Audio Processing ===
+PyAudio>=0.2.13

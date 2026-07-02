@@ -1,0 +1,43 @@
+# API密钥 — 绝对不能提交
+.env
+key.py
+
+# ChromaDB 数据（记忆和缓存）
+chroma_db/
+chroma_cache/
+pc_side/chroma_db/
+pc_side/chroma_cache/
+
+# 音频/图像临时文件
+*.wav
+*.jpg
+*.jpeg
+*.png
+!assets/*.png
+!assets/*.jpg
+_asr_tmp.wav
+asr_input.wav
+
+# Python 运行时垃圾
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+*.egg-info/
+
+# 虚拟环境
+venv/
+env/
+.venv/
+.env.local
+
+# IDE 配置
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 系统文件
+.DS_Store
+Thumbs.db
